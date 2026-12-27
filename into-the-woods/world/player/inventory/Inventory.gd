@@ -27,12 +27,20 @@ func _selected_get():
 	return selected
 
 var size
+var current_cost = 0
+var constants
 
 func _ready():
 	size = columns
 	selected = 0
+	constants = get_node("/root/Constants")
 
 func add_object(obj):
+	# Prevent exceeding the inventory cost limit
+	if current_cost + obj.cost > constants.inventory_max_points:
+		# too costly to carry
+		return false
+
 	var n = 0
 	while n < size and get_child(n).has_object():
 		n += 1
@@ -42,12 +50,16 @@ func add_object(obj):
 		return false
 	else:
 		get_child(n).set_object(obj)
+		current_cost += obj.cost
 		if n == selected:
 			get_child(n).equip()
 		return true
 
 func remove_object(index):
 	var slot = get_child(index)
+	var obj = slot.get_object()
 	if index == selected:
 		slot.unequip()
 	slot.clear_object()
+	if obj != null:
+		current_cost -= obj.cost
