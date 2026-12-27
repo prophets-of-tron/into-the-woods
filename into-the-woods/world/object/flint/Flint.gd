@@ -1,7 +1,7 @@
 extends BaseObject
 
 func _ready():
-	pass
+	cost = 1
 
 func equip():
 	pass

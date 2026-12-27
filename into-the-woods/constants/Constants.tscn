@@ -5,4 +5,5 @@
 [node name="Constants" type="Node"]
 script = ExtResource( 1 )
 tile_size = 4
+inventory_max_points = 10
 
